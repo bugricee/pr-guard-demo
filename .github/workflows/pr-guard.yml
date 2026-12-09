@@ -14,5 +14,6 @@ jobs:
         with:
           fail_on: block
         env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
           LLM_BASE_URL: https://api.deepseek.com/v1
