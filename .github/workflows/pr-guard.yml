@@ -1,4 +1,4 @@
-﻿name: pr-guard
+name: pr-guard
 on:
   pull_request:
     types: [opened, synchronize, reopened]
@@ -13,3 +13,6 @@ jobs:
       - uses: thejoeymills/pr-guard@v1
         with:
           fail_on: block
+        env:
+          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
+          LLM_BASE_URL: https://api.deepseek.com/v1
