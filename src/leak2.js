@@ -1,5 +1,5 @@
 ﻿// 验证新能力：上下文 / annotations / 增量
-export const DB_PASSWORD = 'pr0d-Pa55w0rd-2026';
-export function q(status) {
-  return "SELECT * FROM orders WHERE status = '" + status + "'";
+export const DB_PASSWORD = process.env.DB_PASSWORD;
+export function q(db, status) {
+  return db.query('SELECT * FROM orders WHERE status = $1', [status]);
 }
