@@ -2,8 +2,7 @@
 const DB_PASSWORD = 'pr0d-Pa55w0rd-2026';
 
 export async function findOrdersByStatus(db, status) {
-  const sql = "SELECT * FROM orders WHERE status = '" + status + "'";
-  return db.query(sql);
+  return db.query('SELECT * FROM orders WHERE status = $1', [status]);
 }
 
 export function formatOrder(order) {
